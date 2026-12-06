@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06100b">
+<title>Pokerroom | Твоя гра. Твій хід.</title>
+<style>
+:root{--bg:#06100b;--ivory:#f4f1e8;--gold:#d9b86d;--muted:#aeb8b0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 70% 48%,rgba(0,92,55,.15),transparent 38%),radial-gradient(ellipse at 0 100%,rgba(15,65,43,.2),transparent 35%),#06100b;color:var(--ivory);font-family:Inter,Arial,Helvetica,sans-serif}
+.page{min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.topline{height:1px;width:92.5%;margin:8px auto 0;background:#dce2da20}
+.hero{width:min(88%,1510px);flex:1;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:4vw;padding:42px 0 54px}
+.copy{position:relative;z-index:2}.eyebrow{display:flex;align-items:center;gap:15px;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.24em;margin-bottom:34px}
+.eyebrow:before{content:"";width:43px;height:1px;background:var(--gold)}
+h1{margin:0;font-size:clamp(54px,6.2vw,104px);line-height:.99;letter-spacing:-.055em;font-weight:850}
+h1 span{display:block;color:var(--gold);white-space:nowrap}
+.description{max-width:480px;margin:34px 0 43px;color:var(--muted);font-size:clamp(16px,1.2vw,20px);line-height:1.8}
+.cta{min-width:322px;min-height:86px;padding:20px 31px 20px 40px;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border-radius:15px;color:#10130e;background:linear-gradient(110deg,#f4f1e8,#e5d5ad);box-shadow:0 12px 34px #0005,inset 0 1px 0 #ffffffd9;text-decoration:none;font-size:19px;font-weight:900;letter-spacing:.09em;transition:.18s}
+.cta:hover{transform:translateY(-3px);filter:brightness(1.06)}.cta:focus-visible{outline:3px solid white;outline-offset:5px}.arrow{font-size:31px;font-weight:400}
+.device-area{min-height:700px;display:flex;align-items:center;justify-content:center;position:relative;perspective:1200px}
+.glow{position:absolute;width:430px;height:570px;border-radius:50%;background:#006f442b;filter:blur(95px)}
+.phone{width:382px;height:748px;max-height:78vh;min-height:610px;position:relative;padding:10px;border-radius:54px;border:2px solid #69716c;background:linear-gradient(135deg,#313a34,#090f0b 27%,#343b35 75%,#111914);box-shadow:0 32px 80px #000a,0 0 0 5px #9aa49c1f,inset 0 0 0 1px #ffffff3d;transform:rotate(1.8deg)}
+.screen{height:100%;overflow:hidden;border-radius:42px;background:linear-gradient(180deg,#07120c,#020705 88%);padding:22px 15px 17px;display:flex;flex-direction:column}
+.notch{width:116px;height:23px;border-radius:18px;background:#010403;margin:-12px auto 25px;flex-shrink:0}
+.apphead{display:flex;align-items:center;justify-content:space-between;padding:0 7px;margin-bottom:24px;font-size:13px;font-weight:850;letter-spacing:.19em}
+.appbrand{display:flex;align-items:center;gap:13px}.spade{color:var(--gold);font-size:24px}.profile{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);display:grid;place-items:center;font-size:13px}
+.table{flex:1;min-height:0;position:relative;margin:0 1px 19px;border-radius:50%;border:5px solid #9a7a3e;background:radial-gradient(ellipse at 50% 46%,#078253,#07613d 57%,#034027);box-shadow:inset 0 0 0 5px #171b14,inset 0 0 42px #0006,0 5px 18px #000a;display:flex;align-items:center;justify-content:center}
+.player{position:absolute;z-index:2;border:1px solid #927746;border-radius:22px;background:#07110df2;color:#f3f0e6;padding:7px 10px;font-size:10px;white-space:nowrap}
+.player:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-3px;margin-right:6px;background:linear-gradient(135deg,#f0dca9,#80602c)}
+.p-top{top:-12px;left:50%;transform:translateX(-50%)}.p-left{left:-21px;top:43%}.p-right{right:-21px;top:43%}
+.game{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}.community{display:flex;gap:5px}
+.card{width:43px;height:58px;display:grid;place-items:center;border-radius:5px;background:#f5f1e8;color:#161a16;font-size:19px;font-weight:900;box-shadow:0 4px 10px #0006}.red{color:#b8242d}
+.pot{padding:9px 20px;border-radius:24px;border:1px solid #927746;background:#022317e6;font-size:12px;letter-spacing:.13em}
+.chips{display:flex;gap:10px}.chip{width:29px;height:29px;border-radius:50%;border:5px dashed #e5c477;background:#a77d35;box-shadow:0 4px 7px #0008}
+.hole{display:flex;transform:rotate(-4deg)}.hole .card{width:57px;height:78px;margin:0 -3px;font-size:27px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.actions span{padding:13px 2px;text-align:center;border:1px solid #8b7347;border-radius:8px;font-size:10px;font-weight:850;letter-spacing:.05em}
+.actions span:last-child{color:#17130b;background:linear-gradient(135deg,#f1d99d,#bd9148);border:0}
+@media(max-width:900px){.hero{width:min(91%,720px);grid-template-columns:1fr;gap:5px;padding:65px 0 35px}.copy{text-align:center}.eyebrow{justify-content:center;margin-bottom:24px}h1{font-size:clamp(48px,10vw,78px)}.description{margin:23px auto 29px}.device-area{min-height:650px}.phone{width:330px;height:650px;min-height:0;max-height:none}.cta{min-height:72px}}
+@media(max-width:480px){.hero{width:calc(100% - 42px);padding-top:50px}.eyebrow{font-size:10px;letter-spacing:.18em;gap:10px}.eyebrow:before{width:26px}h1{font-size:clamp(41px,11vw,57px)}.description{font-size:15px;line-height:1.65}.cta{min-width:0;width:min(100%,322px);min-height:68px;padding:18px 25px;font-size:16px}.device-area{min-height:590px}.phone{width:285px;height:560px;padding:8px;border-radius:43px}.screen{border-radius:34px;padding:19px 12px 14px}.notch{margin-bottom:19px}.apphead{margin-bottom:18px;font-size:11px}.game{gap:16px}.card{width:34px;height:48px;font-size:15px}.hole .card{width:47px;height:65px;font-size:23px}.chip{width:24px;height:24px}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3130495510623449');fbq('track','PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body><div class="page">
+<div class="topline"></div>
+<main class="hero">
+<section class="copy">
+<div class="eyebrow">ДОСВІД ОНЛАЙН-ПОКЕРУ</div>
+<h1>ТВОЯ ГРА.<span>ТВІЙ ХІД.</span></h1>
+<p class="description">Приєднуйся до гри. Займай своє місце та роби хід.</p>
+<a class="cta" href="https://t.me/+8T3KyV16nG04YzEy" target="_blank" rel="noopener noreferrer" onclick="if(typeof fbq==='function')fbq('track','Lead')"><span>ПОЧАТИ ГРАТИ</span><span class="arrow" aria-hidden="true">⟶</span></a>
+</section>
+<section class="device-area" aria-label="Poker game displayed on a smartphone">
+<div class="glow"></div><div class="phone"><div class="screen">
+<div class="notch"></div>
+<div class="apphead"><div class="appbrand"><span class="spade">♠</span><span>POKERROOM</span></div><span class="profile">●</span></div>
+<div class="table">
+<div class="player p-top">ГРАВЕЦЬ 8 450</div><div class="player p-left">6 200</div><div class="player p-right">9 100</div>
+<div class="game">
+<div class="community"><div class="card red">A♥</div><div class="card">K♠</div><div class="card red">10♦</div><div class="card">7♣</div><div class="card red">2♥</div></div>
+<div class="pot">БАНК&nbsp;&nbsp; 2 450</div><div class="chips"><i class="chip"></i><i class="chip"></i><i class="chip"></i></div>
+<div class="hole"><div class="card">Q♠</div><div class="card red">J♥</div></div>
+</div></div>
+<div class="actions"><span>ПАС</span><span>КОЛ 400</span><span>РЕЙЗ</span></div>
+</div></div>
+</section>
+</main></div>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3130495510623449&ev=PageView&noscript=1" alt=""></noscript>
+</body></html>
